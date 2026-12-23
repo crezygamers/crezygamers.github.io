@@ -13,6 +13,20 @@
       "rating": 4.6,
       "plays": 1840,
       "addedAt": "2026-12-01"
+    },
+    {
+      "id": "car-drive-5j78",
+      "status": "pending",
+      "title": "Car Drive",
+      "developer": "heyomii",
+      "category": "Racing",
+      "poster": "games/car-drive-5j78/poster.jpg",
+      "entry": "games/car-drive-5j78/index.html",
+      "description": "Mini car game",
+      "controls": "Arrow keys",
+      "rating": 0,
+      "plays": 0,
+      "addedAt": "2026-12-23"
     }
   ]
 }
