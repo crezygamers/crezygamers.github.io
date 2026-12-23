@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CrezyGamers – Free Browser Games</title>
+  <meta name="description" content="Free browser games khelo aur upload karo. Koi signup nahi." />
+  <meta name="theme-color" content="#0E1117" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="has-nav">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.svg" alt="" width="30" height="30" />
+      <span>CrezyGamers</span>
+    </a>
+    <label class="search">
+      <span class="sr-only">Games search karein</span>
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="search" type="search" placeholder="Game dhundho..." autocomplete="off" />
+    </label>
+  </header>
+
+  <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+
+  <main id="app" class="container"></main>
+
+  <nav class="bottombar" aria-label="Main">
+    <a href="index.html" class="active"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+    <a href="#" data-action="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span>Search</span></a>
+    <a href="upload.html"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Upload</span></a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Game upload – CrezyGamers</title>
+  <meta name="description" content="Apna HTML, CSS, JS game free me upload karein." />
+  <meta name="theme-color" content="#0E1117" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="has-nav">
+  <header class="topbar">
+    <a class="iconbtn" href="index.html" aria-label="Store par wapas jayein"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a>
+    <span class="crumb">Game upload karein</span>
+  </header>
+
+  <main class="container upload">
+    <ol class="steps" id="steps"></ol>
+
+    <section class="panel" data-step="1">
+      <h2 class="step-title">Game ki jaankari</h2>
+      <label class="field"><span>Game ka naam *</span>
+        <input id="title" type="text" maxlength="40" placeholder="Jaise: Snake Classic" autocomplete="off" /></label>
+      <label class="field"><span>Developer ka naam *</span>
+        <input id="developer" type="text" maxlength="30" placeholder="Aapka naam ya brand" autocomplete="off" /></label>
+      <label class="field"><span>Category *</span>
+        <select id="category">
+          <option value="">Chuniye</option>
+          <option>Action</option>
+          <option>Puzzle</option>
+          <option>Arcade</option>
+          <option>Racing</option>
+          <option>Quiz</option>
+        </select></label>
+      <label class="field"><span>Chhota description *</span>
+        <textarea id="description" maxlength="200" placeholder="Game kis baare me hai"></textarea></label>
+      <label class="field"><span>Controls *</span>
+        <textarea id="controls" maxlength="200" placeholder="Jaise: Arrow keys ya tap"></textarea></label>
+    </section>
+
+    <section class="panel" data-step="2" hidden>
+      <h2 class="step-title">Game files</h2>
+      <p class="muted">Aapke game ki files. <b>index.html zaroori hai.</b> Optional: style.css, script.js, images, sounds. File ka naam sirf English letters, numbers, . _ - ho.</p>
+      <label class="dropzone" id="dropzone">
+        <input id="files" class="sr-only" type="file" multiple
+          accept=".html,.htm,.css,.js,.json,.txt,.md,.png,.jpg,.jpeg,.gif,.webp,.svg,.mp3,.ogg,.wav,.woff,.woff2,.ttf,.otf" />
+        <svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>
+        <strong>Files chunein ya yahan drop karein</strong>
+        <span class="muted small">Total 15 MB tak</span>
+      </label>
+      <ul class="filelist" id="fileList"></ul>
+      <p class="muted small" id="totalSize"></p>
+    </section>
+
+    <section class="panel" data-step="3" hidden>
+      <h2 class="step-title">Poster photo</h2>
+      <p class="muted">Game card par ye dikhega. Photo apne aap 3:4 me crop hogi aur compress hogi.</p>
+      <label class="dropzone">
+        <input id="poster" class="sr-only" type="file" accept="image/*" />
+        <svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>
+        <strong>Poster image chunein</strong>
+        <span class="muted small">JPG, PNG, WEBP (max 10 MB)</span>
+      </label>
+      <img id="posterPreview" class="poster-preview" alt="Poster preview" hidden />
+    </section>
+
+    <section class="panel" data-step="4" hidden>
+      <h2 class="step-title">Review aur submit</h2>
+      <dl class="summary" id="summary"></dl>
+      <ul class="checks" id="checks"></ul>
+      <label class="checkbox">
+        <input id="agree" type="checkbox" />
+        <span>Main confirm karta/karti hoon ki ye game mera hai ya mujhe iske upload ka haq hai, aur isme malware, spam ya kisi ka private data nahi hai.</span>
+      </label>
+      <button id="buildBtn" class="btn" type="button">ZIP banayein</button>
+
+      <div class="result" id="result" hidden>
+        <h2>Submission taiyar hai</h2>
+        <p>1. ZIP download karein: <a id="zipLink" class="linkish" href="#" download="game.zip"><span id="zipName">game.zip</span></a></p>
+        <p>2. Neeche se GitHub Issue kholein aur ZIP ko us box me drag karke attach karein.</p>
+        <a id="issueLink" class="btn" href="#" target="_blank" rel="noopener">GitHub Issue kholein</a>
+        <p class="muted small">Review ke baad aapka game store me live hoga. Pending games tab tak nahi dikhte.</p>
+        <label class="field"><span>games.json entry (reference)</span>
+          <textarea id="entryJson" class="code" readonly></textarea></label>
+        <button id="copyBtn" class="btn ghost" type="button">Entry copy karein</button>
+      </div>
+    </section>
+
+    <div class="wizard-nav">
+      <button id="prevBtn" class="btn ghost" type="button" hidden>Peechhe</button>
+      <button id="nextBtn" class="btn" type="button">Aage badhein</button>
+    </div>
+  </main>
+
+  <nav class="bottombar" aria-label="Main">
+    <a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+    <a href="upload.html" class="active"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Upload</span></a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/zip.js"></script>
+  <script src="js/upload.js"></script>
+</body>
+</html>
