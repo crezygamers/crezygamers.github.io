@@ -1,0 +1,18 @@
+{
+  "games": [
+    {
+      "id": "snake-classic",
+      "status": "approved",
+      "title": "Snake Classic",
+      "developer": "CrezyGamers",
+      "category": "Arcade",
+      "poster": "games/snake-classic/poster.svg",
+      "entry": "games/snake-classic/index.html",
+      "description": "Saanp ko khana khilao aur lamba hote jao. Apni hi body se mat takrana.",
+      "controls": "Arrow keys ya WASD. Mobile par swipe. Space ya tap se pause/start.",
+      "rating": 4.6,
+      "plays": 1840,
+      "addedAt": "2026-12-01"
+    }
+  ]
+}
