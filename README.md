@@ -22,10 +22,9 @@ assets/logo.svg
 1. Developer upload.html par 4 steps me game bharta hai.
 2. Browser ZIP banata hai jisme `games/<slug>/...` folder hota hai.
 3. ZIP GitHub Issue me attach hoti hai (label: enhancement).
-4. Maintainer Actions tab me **Prepare game submission PR** chala kar issue number deta hai. Workflow ZIP validate karke pending game ke saath draft PR banata hai.
-5. Maintainer PR me game review karta hai, zarurat par `"status": "approved"` karta hai, phir merge karta hai. Manual ZIP extraction abhi bhi fallback hai.
+4. Issue create hote hi GitHub Actions ZIP aur metadata validate karta hai, game ko `"status": "approved"` ke saath `main` par publish karta hai, aur `@crezygamers` ko us issue par notify karta hai.
 
-GitHub Actions ko PR banane dene ke liye repository Settings → Actions → General me **Allow GitHub Actions to create and approve pull requests** enable karein. Workflow `GITHUB_TOKEN` use karta hai; koi token website/browser me nahi rakha jata.
+Approval automatic hai: file paths, file types, ZIP size aur metadata structural checks pass hone chahiye. Ye manual malware/code review nahi hai; admin notification publish ke baad bheji jati hai. GitHub Actions ko default branch par push ki permission chahiye. Workflow `GITHUB_TOKEN` use karta hai; koi token website/browser me nahi rakha jata.
 
 Saved games, recently played list, local play counts, aur upload draft browser ke `localStorage` me rehte hain. Ye data usi device/browser tak seemit hai, GitHub par sync nahi hota.
 
@@ -45,10 +44,10 @@ python3 -m http.server 8000
 
 Phir browser me http://localhost:8000 kholein. (`file://` se games.json load nahi hota.)
 
-## Maintainer: manual game approval fallback
+## Maintainer: manual recovery fallback
 
 ```bash
 unzip -l ~/storage/downloads/<slug>.zip
 ```
 
-Unreviewed ZIP ko seedha repo me extract na karein. Pehle paths/files inspect karein, temporary folder me verify karein, phir `games/<slug>/` aur metadata ko manually copy karke status review ke baad hi `approved` karein.
+Agar automated publish fail ho, to unreviewed ZIP ko seedha repo me extract na karein. Pehle paths/files inspect karein aur temporary folder me verify karein; phir `games/<slug>/` aur catalog entry manually recover karein.

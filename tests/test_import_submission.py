@@ -72,7 +72,7 @@ class ImportSubmissionTests(unittest.TestCase):
             submission_issue(), self.archive, self.root
         )
 
-        self.assertEqual(entry["status"], "pending")
+        self.assertEqual(entry["status"], "approved")
         self.assertEqual(
             (self.root / "games/test-game/images/pixel.png").read_text(),
             "pixel",
@@ -100,6 +100,13 @@ class ImportSubmissionTests(unittest.TestCase):
         issue["title"] = "Submission: Different Game"
 
         with self.assertRaisesRegex(ValueError, "match nahi karta"):
+            import_submission.validate_issue(issue)
+
+    def test_rejects_pull_requests_as_submission_issues(self):
+        issue = submission_issue()
+        issue["pull_request"] = {"url": "https://api.github.com/repos/example/example/pulls/1"}
+
+        with self.assertRaisesRegex(ValueError, "Pull request"):
             import_submission.validate_issue(issue)
 
     def test_removes_extracted_game_if_catalog_id_already_exists(self):

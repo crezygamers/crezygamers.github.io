@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a game-submission issue and import its ZIP for a review PR."""
+"""Validate a game-submission issue and import its ZIP into the approved catalog."""
 
 import datetime
 import html
@@ -108,6 +108,8 @@ def attachment_url(body):
 
 
 def validate_issue(issue):
+    if "pull_request" in issue:
+        fail("Pull request ko game submission ke roop me import nahi kar sakte")
     if issue.get("state") != "open":
         fail("Submission issue open hona chahiye")
     if not isinstance(issue.get("title"), str) or not issue["title"].startswith("Submission: "):
@@ -262,6 +264,7 @@ def add_to_catalog(entry, repo_root):
 
 def import_submission(issue, archive_path, repo_root):
     entry, _ = validate_issue(issue)
+    entry["status"] = "approved"
     destination = extract_game(archive_path, repo_root, entry["id"])
     try:
         add_to_catalog(entry, repo_root)
@@ -307,7 +310,8 @@ def main():
     with open(output_path, "a", encoding="utf-8") as output:
         output.write(f"slug={entry['id']}\n")
         output.write(f"title={entry['title']}\n")
-    print(f"Imported pending game {entry['id']} from issue #{issue_number}")
+        output.write(f"status={entry['status']}\n")
+    print(f"Automatically approved game {entry['id']} from issue #{issue_number}")
 
 
 if __name__ == "__main__":
