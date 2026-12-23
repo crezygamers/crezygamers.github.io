@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f2a22"/>
+      <stop offset="1" stop-color="#0E1117"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="400" fill="url(#bg)"/>
+  <path d="M40 300 H120 V240 H200 V180 H260" fill="none" stroke="#2EE6A6" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="250" cy="160" r="12" fill="#8B5CF6"/>
+  <text x="150" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="800" fill="#F3F4F6">SNAKE</text>
+  <text x="150" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#9CA3AF">CLASSIC</text>
+</svg>

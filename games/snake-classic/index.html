@@ -1,1 +1,142 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Snake Classic</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0E1117; color: #F3F4F6; font-family: system-ui, sans-serif; overflow: hidden; }
+    #wrap { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+    canvas { background: #111827; border-radius: 12px; max-width: 94vw; max-height: 74vh; touch-action: none; }
+    .hud { font-size: 14px; opacity: .85; text-align: center; }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <div class="hud">Score: <b id="score">0</b></div>
+    <canvas id="c" width="320" height="320"></canvas>
+    <div class="hud">Arrow keys / WASD ya swipe · Space ya tap = pause</div>
+  </div>
 
+<script>
+(() => {
+  const cv = document.getElementById('c');
+  const ctx = cv.getContext('2d');
+  const scoreEl = document.getElementById('score');
+
+  const N = 16;               // grid 16 x 16
+  const CELL = cv.width / N;  // 20px per cell
+  const TICK = 120;           // ms per move
+
+  let snake, dir, nextDir, food, score, paused, over, timer;
+
+  const rand = n => Math.floor(Math.random() * n);
+
+  function placeFood() {
+    do { food = { x: rand(N), y: rand(N) }; }
+    while (snake.some(s => s.x === food.x && s.y === food.y));
+  }
+
+  function reset() {
+    snake = [{ x: 8, y: 8 }, { x: 7, y: 8 }, { x: 6, y: 8 }];
+    dir = nextDir = { x: 1, y: 0 };
+    score = 0; over = false; paused = true;
+    scoreEl.textContent = '0';
+    placeFood();
+    clearInterval(timer);
+    timer = setInterval(tick, TICK);
+    draw('Start karne ke liye space ya tap');
+  }
+
+  function tick() {
+    if (paused || over) return;
+    dir = nextDir;
+    const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+    const hitWall = head.x < 0 || head.y < 0 || head.x >= N || head.y >= N;
+    const hitSelf = snake.some(s => s.x === head.x && s.y === head.y);
+    if (hitWall || hitSelf) {
+      over = true;
+      draw('Game Over', 'Restart: space ya tap');
+      return;
+    }
+    snake.unshift(head);
+    if (head.x === food.x && head.y === food.y) {
+      scoreEl.textContent = String(++score);
+      placeFood();
+    } else {
+      snake.pop();
+    }
+    draw();
+  }
+
+  function draw(title, sub) {
+    ctx.fillStyle = '#111827';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+
+    ctx.fillStyle = '#8B5CF6';
+    ctx.beginPath();
+    ctx.arc(food.x * CELL + CELL / 2, food.y * CELL + CELL / 2, CELL / 2 - 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    snake.forEach((s, i) => {
+      ctx.fillStyle = i === 0 ? '#A7F3D0' : '#2EE6A6';
+      ctx.fillRect(s.x * CELL + 1, s.y * CELL + 1, CELL - 2, CELL - 2);
+    });
+
+    if (title) {
+      ctx.fillStyle = 'rgba(0,0,0,.6)';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = '#F3F4F6';
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 20px system-ui, sans-serif';
+      ctx.fillText(title, cv.width / 2, cv.height / 2 - 4);
+      if (sub) {
+        ctx.font = '14px system-ui, sans-serif';
+        ctx.fillText(sub, cv.width / 2, cv.height / 2 + 20);
+      }
+    }
+  }
+
+  function togglePause() {
+    if (over) { reset(); paused = false; return; }
+    paused = !paused;
+    if (paused) draw('Paused', 'Continue: space ya tap');
+  }
+
+  const KEYS = {
+    arrowup: { x: 0, y: -1 },    w: { x: 0, y: -1 },
+    arrowdown: { x: 0, y: 1 },   s: { x: 0, y: 1 },
+    arrowleft: { x: -1, y: 0 },  a: { x: -1, y: 0 },
+    arrowright: { x: 1, y: 0 },  d: { x: 1, y: 0 }
+  };
+
+  function setDir(d) {
+    // ulta (180 degree) move allow nahi
+    if (d.x === -nextDir.x && d.y === -nextDir.y) return;
+    nextDir = d;
+  }
+
+  addEventListener('keydown', e => {
+    if (e.code === 'Space') { e.preventDefault(); togglePause(); return; }
+    const d = KEYS[e.key.toLowerCase()];
+    if (d) { e.preventDefault(); setDir(d); }
+  });
+
+  let sx = 0, sy = 0;
+  cv.addEventListener('touchstart', e => {
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+  }, { passive: true });
+
+  cv.addEventListener('touchend', e => {
+    const t = e.changedTouches[0];
+    const dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) { togglePause(); return; }
+    setDir(Math.abs(dx) > Math.abs(dy) ? { x: Math.sign(dx), y: 0 } : { x: 0, y: Math.sign(dy) });
+  });
+
+  reset();
+})();
+</script>
+</body>
+</html>
