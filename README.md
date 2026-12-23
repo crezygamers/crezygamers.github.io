@@ -1,6 +1,6 @@
 # CrezyGamers
 
-Free browser games ka store. Frontend static HTML, CSS aur JavaScript hai; app database/server nahi chahiye. GitHub Actions optional upload PR banata hai.
+Free browser games ka store. Frontend static HTML, CSS aur JavaScript hai; app database/server nahi chahiye. GitHub Actions validated game uploads ko publish karta hai.
 
 Live: https://crezygamers.github.io
 
@@ -15,6 +15,7 @@ css/style.css
 data/games.json   Games ki list (status: approved / pending)
 games/<slug>/     Har game ka folder (index.html + poster.jpg)
 assets/logo.svg
+assets/fontawesome.svg  Self-hosted Font Awesome Free solid icons
 ```
 
 ## Game upload flow (database ke bina)
@@ -27,6 +28,8 @@ assets/logo.svg
 Approval automatic hai: file paths, file types, ZIP size aur metadata structural checks pass hone chahiye. Ye manual malware/code review nahi hai; admin notification publish ke baad bheji jati hai. GitHub Actions ko default branch par push ki permission chahiye. Workflow `GITHUB_TOKEN` use karta hai; koi token website/browser me nahi rakha jata.
 
 Saved games, recently played list, local play counts, aur upload draft browser ke `localStorage` me rehte hain. Ye data usi device/browser tak seemit hai, GitHub par sync nahi hota.
+
+Store icons Font Awesome Free 6.7.2 se hain, locally served; icon artwork CC BY 4.0, Font Awesome code MIT license ke tahat hai.
 
 ## Game banane ke rules
 

@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Game upload – CrezyGamers</title>
   <meta name="description" content="Apna HTML, CSS, JS game free me upload karein." />
-  <meta name="theme-color" content="#0E1117" />
+  <meta name="theme-color" content="#0B1017" />
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="has-nav">
   <header class="topbar">
-    <a class="iconbtn" href="index.html" aria-label="Store par wapas jayein"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></a>
+    <a class="iconbtn" href="index.html" aria-label="Store par wapas jayein"><svg class="ic" aria-hidden="true"><use href="assets/fontawesome.svg#fa-arrow-left"></use></svg></a>
     <span class="crumb">Game upload karein</span>
   </header>
 
@@ -45,14 +45,14 @@
       <label class="dropzone" id="dropzone">
         <input id="files" class="sr-only" type="file" multiple
           accept=".html,.htm,.css,.js,.json,.txt,.md,.png,.jpg,.jpeg,.gif,.webp,.svg,.mp3,.ogg,.wav,.woff,.woff2,.ttf,.otf" />
-        <svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>
+        <svg class="ic" aria-hidden="true"><use href="assets/fontawesome.svg#fa-arrow-up-from-bracket"></use></svg>
         <strong>Files chunein ya yahan drop karein</strong>
         <span class="muted small">Total 15 MB tak</span>
       </label>
       <label class="dropzone">
         <input id="folderFiles" class="sr-only" type="file" webkitdirectory directory multiple
           accept=".html,.htm,.css,.js,.json,.txt,.md,.png,.jpg,.jpeg,.gif,.webp,.svg,.mp3,.ogg,.wav,.woff,.woff2,.ttf,.otf" />
-        <svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>
+        <svg class="ic" aria-hidden="true"><use href="assets/fontawesome.svg#fa-folder-open"></use></svg>
         <strong>Ya poora game folder chunein</strong>
         <span class="muted small">Subfolders aur relative file paths preserve honge</span>
       </label>
@@ -65,7 +65,7 @@
       <p class="muted">Game card par ye dikhega. Photo apne aap 3:4 me crop hogi aur compress hogi.</p>
       <label class="dropzone">
         <input id="poster" class="sr-only" type="file" accept="image/*" />
-        <svg class="ic" aria-hidden="true"><use href="#i-image"/></svg>
+        <svg class="ic" aria-hidden="true"><use href="assets/fontawesome.svg#fa-image"></use></svg>
         <strong>Poster image chunein</strong>
         <span class="muted small">JPG, PNG, WEBP (max 10 MB)</span>
       </label>
@@ -85,9 +85,9 @@
       <div class="result" id="result" hidden>
         <h2>Submission taiyar hai</h2>
         <p>1. ZIP download karein: <a id="zipLink" class="linkish" href="#" download="game.zip"><span id="zipName">game.zip</span></a></p>
-        <p>2. GitHub Issue khol kar ZIP attach karein. Maintainer issue number se draft review PR banayega.</p>
+        <p>2. GitHub Issue khol kar ZIP attach karein. Validation pass hone par game automatic publish hoga.</p>
         <a id="issueLink" class="btn" href="#" target="_blank" rel="noopener">GitHub Issue kholein</a>
-        <p class="muted small">Review ke baad aapka game store me live hoga. Pending games tab tak nahi dikhte.</p>
+        <p class="muted small">Game publish hote hi repository admin ko notification milegi.</p>
         <label class="field"><span>games.json entry (reference)</span>
           <textarea id="entryJson" class="code" readonly></textarea></label>
         <button id="copyBtn" class="btn ghost" type="button">Entry copy karein</button>
@@ -101,8 +101,8 @@
   </main>
 
   <nav class="bottombar" aria-label="Main">
-    <a href="index.html"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
-    <a href="upload.html" class="active"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Upload</span></a>
+    <a href="index.html"><svg class="ic" aria-hidden="true"><use href="assets/fontawesome.svg#fa-house"></use></svg><span>Home</span></a>
+    <a href="upload.html" class="active"><svg class="ic" aria-hidden="true"><use href="assets/fontawesome.svg#fa-plus"></use></svg><span>Upload</span></a>
   </nav>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
