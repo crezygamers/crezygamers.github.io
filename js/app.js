@@ -1,5 +1,5 @@
 // Home page: search, categories, rows
-const CATEGORIES = ['Sab', 'Action', 'Puzzle', 'Arcade', 'Racing', 'Quiz'];
+const CATEGORIES = ['Sab', 'Saved', 'Action', 'Puzzle', 'Arcade', 'Racing', 'Quiz'];
 const state = { cat: 'Sab', q: '' };
 let games = [];
 
@@ -34,8 +34,9 @@ function render() {
   const searching = q !== '' || state.cat !== 'Sab';
 
   if (searching) {
+    const savedIds = state.cat === 'Saved' ? new Set(Store.favoriteIds()) : null;
     const list = games.filter(g =>
-      (state.cat === 'Sab' || g.category === state.cat) &&
+      (state.cat === 'Sab' || (savedIds ? savedIds.has(g.id) : g.category === state.cat)) &&
       (!q || g.title.toLowerCase().includes(q) || (g.developer || '').toLowerCase().includes(q)));
 
     app.innerHTML = list.length
@@ -53,6 +54,7 @@ function render() {
   const byRating = [...games].sort((a, b) => b.rating - a.rating);
   const trending = [...games].sort((a, b) => b.plays - a.plays);
   const newest = [...games].sort((a, b) => new Date(b.addedAt) - new Date(a.addedAt));
+  const recent = Store.recentIds().map(id => games.find(g => g.id === id)).filter(Boolean);
   const f = byRating[0];
 
   app.innerHTML = `
@@ -65,6 +67,7 @@ function render() {
         <span class="btn">${icon('play', 'fill sm')} Abhi khelo</span>
       </div>
     </a>
+    ${section('Dobara khelein', 'rotate', recent)}
     ${section('Trending', 'trending', trending)}
     ${section('Naye games', 'clock', newest)}
     ${section('Top rated', 'star', byRating)}`;

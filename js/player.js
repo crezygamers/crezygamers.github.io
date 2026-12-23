@@ -23,10 +23,17 @@ function startGame(g) {
     toast('Game ka path galat hai');
     return;
   }
+  try {
+    Store.recordPlay(g.id);
+    $('#localPlays').textContent = `Aapke plays: ${Store.localPlays(g.id)}`;
+  } catch (err) {
+    console.error(err);
+    toast('Game chala, lekin local play count save nahi hua');
+  }
   // allow-same-origin nahi: game store ki cookies, storage ya DOM tak nahi pahunch sakta
   $('#player').innerHTML = `
     <iframe title="${esc(g.title)}" src="${esc(g.entry)}"
-      sandbox="allow-scripts allow-pointer-lock allow-fullscreen"
+      sandbox="allow-scripts allow-pointer-lock"
       allow="fullscreen; gamepad"></iframe>`;
   $('#bar').hidden = false;
 }
@@ -46,7 +53,7 @@ function bindBar(g) {
   // Report GitHub Issues par jayega: backend ki zarurat nahi
   $('#reportBtn').href = 'https://github.com/crezygamers/crezygamers.github.io/issues/new?' +
     new URLSearchParams({
-      labels: 'report',
+      labels: 'bug',
       title: `Report: ${g.id}`,
       body: `Game: ${g.title}\nKya problem hai:\n`
     });
@@ -68,6 +75,7 @@ async function init() {
 
   document.title = `${g.title} – CrezyGamers`;
   $('#crumb').textContent = g.title;
+  const saved = Store.isFavorite(g.id);
 
   app.innerHTML = `
     <div class="game-hero"><img src="${esc(g.poster)}" alt="" /></div>
@@ -78,6 +86,10 @@ async function init() {
         <h1>${esc(g.title)}</h1>
         <p class="muted">${esc(g.developer)} · ${esc(g.category)}</p>
         <p class="muted">${icon('star', 'fill sm')} ${ratingText(g.rating)} · ${Number(g.plays || 0).toLocaleString('en-IN')} plays</p>
+        <p class="muted" id="localPlays">Aapke plays: ${Store.localPlays(g.id)}</p>
+        <button class="btn ghost" id="favoriteBtn" type="button" aria-pressed="${saved}">
+          ${icon('star', 'fill sm')} <span id="favoriteLabel">${saved ? 'Saved' : 'Save game'}</span>
+        </button>
       </div>
     </div>
 
@@ -101,6 +113,17 @@ async function init() {
 
   showPoster(g);
   bindBar(g);
+  $('#favoriteBtn').addEventListener('click', () => {
+    try {
+      const saved = Store.toggleFavorite(g.id);
+      $('#favoriteBtn').setAttribute('aria-pressed', String(saved));
+      $('#favoriteLabel').textContent = saved ? 'Saved' : 'Save game';
+      toast(saved ? 'Saved games me add hua' : 'Saved games se hataya');
+    } catch (err) {
+      console.error(err);
+      toast('Game save nahi ho paya. Browser storage check karein');
+    }
+  });
 
   const all = await Store.all();
   const similar = all.filter(x => x.id !== g.id && x.category === g.category).slice(0, 10);

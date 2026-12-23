@@ -49,6 +49,13 @@
         <strong>Files chunein ya yahan drop karein</strong>
         <span class="muted small">Total 15 MB tak</span>
       </label>
+      <label class="dropzone">
+        <input id="folderFiles" class="sr-only" type="file" webkitdirectory directory multiple
+          accept=".html,.htm,.css,.js,.json,.txt,.md,.png,.jpg,.jpeg,.gif,.webp,.svg,.mp3,.ogg,.wav,.woff,.woff2,.ttf,.otf" />
+        <svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>
+        <strong>Ya poora game folder chunein</strong>
+        <span class="muted small">Subfolders aur relative file paths preserve honge</span>
+      </label>
       <ul class="filelist" id="fileList"></ul>
       <p class="muted small" id="totalSize"></p>
     </section>
@@ -78,7 +85,7 @@
       <div class="result" id="result" hidden>
         <h2>Submission taiyar hai</h2>
         <p>1. ZIP download karein: <a id="zipLink" class="linkish" href="#" download="game.zip"><span id="zipName">game.zip</span></a></p>
-        <p>2. Neeche se GitHub Issue kholein aur ZIP ko us box me drag karke attach karein.</p>
+        <p>2. GitHub Issue khol kar ZIP attach karein. Maintainer issue number se draft review PR banayega.</p>
         <a id="issueLink" class="btn" href="#" target="_blank" rel="noopener">GitHub Issue kholein</a>
         <p class="muted small">Review ke baad aapka game store me live hoga. Pending games tab tak nahi dikhte.</p>
         <label class="field"><span>games.json entry (reference)</span>

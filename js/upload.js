@@ -26,6 +26,17 @@ function totalSize() {
   return files.reduce((n, f) => n + f.file.size, 0);
 }
 
+function uploadName(file) {
+  const parts = (file.webkitRelativePath || file.name).split('/');
+  if (parts.some(part => !part || part === '.' || part === '..' || !SAFE_NAME.test(part))) return null;
+  if (file.webkitRelativePath) parts.shift();
+  return parts.length ? parts.join('/') : null;
+}
+
+function packageSize() {
+  return totalSize() + (posterBlob ? posterBlob.size : 0);
+}
+
 function fail(msg, focusId) {
   toast(msg);
   if (focusId) $('#' + focusId).focus();
@@ -75,6 +86,7 @@ function check(n) {
   }
   if (n === 3) {
     if (!posterBlob) return fail('Poster photo chuniye');
+    if (packageSize() > MAX_TOTAL) return fail('Game files aur poster mila kar 15 MB se zyada hain. Files chhoti karein.');
     return true;
   }
   return true;
@@ -112,16 +124,21 @@ function loadDraft() {
 function addFiles(list) {
   let total = totalSize();
   for (const file of list) {
-    if (!SAFE_NAME.test(file.name)) {
-      toast(`"${file.name}": naam me sirf English letters, numbers, . _ - rakhein`);
+    const name = uploadName(file);
+    if (!name) {
+      toast(`"${file.name}": folder aur file ke naam me sirf English letters, numbers, . _ - rakhein`);
       continue;
     }
-    if (!ALLOWED.test(file.name)) {
-      toast(`${file.name} allowed file type nahi hai`);
+    if (name.toLowerCase() === 'index.html' && name !== 'index.html') {
+      toast('Game ki main file ka naam exactly index.html rakhein');
       continue;
     }
-    if (files.some(f => f.name === file.name)) {
-      toast(`${file.name} pehle se add hai`);
+    if (!ALLOWED.test(name)) {
+      toast(`${name} allowed file type nahi hai`);
+      continue;
+    }
+    if (files.some(f => f.name.toLowerCase() === name.toLowerCase())) {
+      toast(`${name} pehle se add hai`);
       continue;
     }
     if (total + file.size > MAX_TOTAL) {
@@ -129,7 +146,7 @@ function addFiles(list) {
       break;
     }
     total += file.size;
-    files.push({ name: file.name, file });
+    files.push({ name, file });
   }
   renderFiles();
 }
@@ -147,11 +164,14 @@ function renderFiles() {
   $('#totalSize').textContent = `Total ${fmt(totalSize())} / 15 MB`;
 }
 
-$('#files').addEventListener('change', e => {
+function handleFileSelection(e) {
   const picked = Array.from(e.target.files);
   e.target.value = '';
   addFiles(picked);
-});
+}
+
+$('#files').addEventListener('change', handleFileSelection);
+$('#folderFiles').addEventListener('change', handleFileSelection);
 
 $('#fileList').addEventListener('click', e => {
   const btn = e.target.closest('[data-remove]');
@@ -224,7 +244,7 @@ function renderReview() {
   const checks = [
     [files.some(f => f.name === 'index.html'), 'index.html mili'],
     [!!posterBlob, 'Poster taiyar (3:4 JPEG)'],
-    [totalSize() <= MAX_TOTAL, 'Total size 15 MB ke andar']
+    [packageSize() <= MAX_TOTAL, `ZIP content ${fmt(packageSize())} / 15 MB`]
   ];
   $('#checks').innerHTML = checks.map(([ok, text]) => `<li>${ok ? '✅' : '⚠️'} ${text}</li>`).join('');
 
@@ -233,6 +253,7 @@ function renderReview() {
     <dt>Developer</dt><dd>${esc($('#developer').value.trim())}</dd>
     <dt>Category</dt><dd>${esc($('#category').value)}</dd>
     <dt>Files</dt><dd>${files.length} file(s), ${fmt(totalSize())}</dd>
+    <dt>ZIP content</dt><dd>${fmt(packageSize())}</dd>
     <dt>Folder</dt><dd>games/${esc(slug)}/</dd>`;
 }
 
@@ -252,7 +273,7 @@ function issueURL(title, gameSlug, json) {
   ].join('\n');
   const params = new URLSearchParams({
     title: `Submission: ${title}`,
-    labels: 'submission',
+    labels: 'enhancement',
     body
   });
   return `https://github.com/${REPO}/issues/new?${params}`;
